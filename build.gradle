@@ -4,6 +4,23 @@ plugins {
     id 'idea'
 }
 
+// Windows 默认 GBK 代码页下，Java 子进程无法接收含零宽字符 U+200C 的路径参数（会变成 '?'），
+// neoformruntime 的 --work-dir 因此报 InvalidPathException。工程目录名含 U+200C 且需在工程内构建，
+// 故 Windows 下通过 8.3 短路径（如 MINECO~1）定位同一 build 目录，使传给子进程的路径不含 U+200C。
+def buildRoot = rootDir
+if (System.getProperty('os.name').startsWith('Windows') && rootDir.path.contains('\u200C')) {
+    def proc = ['cmd.exe', '/d', '/u', '/c', 'for %I in ("' + rootDir.absolutePath + '") do @echo %~sI'].execute()
+    def shortPath = proc.inputStream.getText('UTF-16LE').trim()
+    proc.waitFor()
+    def shortDir = shortPath ? new File(shortPath) : null
+    if (proc.exitValue() == 0 && shortDir?.isDirectory() && java.nio.file.Files.isSameFile(rootDir.toPath(), shortDir.toPath()) && !shortDir.absolutePath.contains('\u200C')) {
+        buildRoot = shortDir
+    } else {
+        throw new GradleException('无法取得工程目录的 8.3 短路径；请确认该磁盘启用了 8.3 短文件名，或移除目录名中的 U+200C。')
+    }
+}
+layout.buildDirectory.set(new File(buildRoot, 'build'))
+
 group = mod_group_id
 version = mod_version
 base.archivesName = mod_id
@@ -25,6 +42,9 @@ neoForge {
     version = project.neo_version
 
     runs {
+        configureEach {
+            gameDirectory = new File(buildRoot, 'run')
+        }
         client { client() }
         server {
             server()
@@ -33,8 +53,8 @@ neoForge {
         data {
             data()
             programArguments.addAll '--mod', project.mod_id, '--all',
-                    '--output', file('src/generated/resources').absolutePath,
-                    '--existing', file('src/main/resources').absolutePath
+                    '--output', new File(buildRoot, 'src/generated/resources').absolutePath,
+                    '--existing', new File(buildRoot, 'src/main/resources').absolutePath
         }
     }
 
@@ -78,4 +98,8 @@ tasks.withType(JavaCompile).configureEach {
 tasks.withType(AbstractArchiveTask).configureEach {
     preserveFileTimestamps = false
     reproducibleFileOrder = true
+}
+
+tasks.named('jar') {
+    from('LICENSE') { into 'META-INF' }
 }

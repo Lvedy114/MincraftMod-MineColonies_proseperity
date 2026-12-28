@@ -16,3 +16,11 @@
 
 ## 模组内容
 该模组旨在将模拟殖民地变成以多据点分工，商路分配资源的方式。并尝试解决过去模拟殖民地存在的繁杂与神秘寻路带来的低效率问题。
+
+## 开发目录
+
+构建产物和运行数据分别位于工程内的 `build/` 和 `run/`。移动工程后请在 IDEA 中重新加载 Gradle 项目，在 Gradle 面板中运行 `runClient` 或 `runServer`。IDEA 的 Application 配置可能把短路径展开，导致游戏找不到 `MinecraftServer.class`。Windows 下若目录名包含零宽字符 U+200C，需要磁盘支持 8.3 短文件名。
+
+## 许可证
+
+本项目使用 [GNU GPL 3.0](LICENSE)（`GPL-3.0-only`）。各独立依赖沿用各自的许可证。

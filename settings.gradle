@@ -1,4 +1,12 @@
 pluginManagement {
+    def local = file('local.properties')
+    if (local.isFile()) {
+        def props = new Properties()
+        local.withInputStream { props.load(it) }
+        ['https.proxyHost', 'https.proxyPort'].each { key ->
+            if (props[key]) System.setProperty(key, props[key])
+        }
+    }
     repositories {
         maven { url = uri('https://maven.neoforged.net/releases/') }
         gradlePluginPortal()
