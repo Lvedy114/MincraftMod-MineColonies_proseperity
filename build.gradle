@@ -1,0 +1,81 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.152'
+    id 'idea'
+}
+
+group = mod_group_id
+version = mod_version
+base.archivesName = mod_id
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+repositories {
+    exclusiveContent {
+        forRepository {
+            maven {
+                name = 'LDTTeam'
+                url = uri('https://ldtteam.jfrog.io/artifactory/modding/')
+            }
+        }
+        filter { includeGroup 'com.ldtteam' }
+    }
+}
+
+neoForge {
+    version = project.neo_version
+
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+        data {
+            data()
+            programArguments.addAll '--mod', project.mod_id, '--all',
+                    '--output', file('src/generated/resources').absolutePath,
+                    '--existing', file('src/main/resources').absolutePath
+        }
+    }
+
+    mods {
+        "${mod_id}" { sourceSet sourceSets.main }
+    }
+}
+
+// Pin the five mods explicitly. Upstream development dependencies include JEI and test tools.
+dependencies {
+    implementation("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
+    implementation("com.ldtteam:structurize:${structurize_version}") { transitive = false }
+    implementation("com.ldtteam:blockui:${blockui_version}") { transitive = false }
+    implementation("com.ldtteam:domum-ornamentum:${domum_ornamentum_version}") { transitive = false }
+    implementation("com.ldtteam:multipiston:${multipiston_version}") { transitive = false }
+}
+
+def metadata = tasks.register('generateModMetadata', ProcessResources) {
+    def values = [
+        mod_id: mod_id, mod_version: mod_version, mod_license: mod_license,
+        minecraft_version: minecraft_version, neo_version: neo_version,
+        minecolonies_version: minecolonies_version
+    ]
+    inputs.properties(values)
+    filteringCharset = 'UTF-8'
+    from('src/main/templates') { expand(values) }
+    into layout.buildDirectory.dir('generated/sources/modMetadata')
+}
+
+sourceSets.main.resources {
+    srcDir metadata
+    srcDir 'src/generated/resources'
+    exclude '**/.cache/**', '**/.gitkeep'
+}
+neoForge.ideSyncTask metadata
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
