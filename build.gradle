@@ -44,6 +44,11 @@ neoForge {
     runs {
         configureEach {
             gameDirectory = new File(buildRoot, 'run')
+            // IDEA expands Windows short paths in Application classpaths.
+            // Keep Gradle in charge of the classpath when U+200C cannot survive that expansion.
+            if (buildRoot != rootDir) {
+                disableIdeRun()
+            }
         }
         client { client() }
         server {

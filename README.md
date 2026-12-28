@@ -19,7 +19,7 @@
 
 ## 开发目录
 
-构建产物和运行数据分别位于工程内的 `build/` 和 `run/`。移动工程后请在 IDEA 中重新加载 Gradle 项目，在 Gradle 面板中运行 `runClient` 或 `runServer`。IDEA 的 Application 配置可能把短路径展开，导致游戏找不到 `MinecraftServer.class`。Windows 下若目录名包含零宽字符 U+200C，需要磁盘支持 8.3 短文件名。
+构建产物和运行数据分别位于工程内的 `build/` 和 `run/`。移动工程后请在 IDEA 中重新加载 Gradle 项目，在 Gradle 面板中运行 `runClient` 或 `runServer`。Windows 工程路径含 U+200C 时，插件会停用自动生成的 Application 配置，避免 IDEA 展开短路径后找不到 `MinecraftServer.class`。旧配置可能仍在列表中，请使用 Gradle 任务。数据生成使用 `runData`。Windows 下若目录名包含零宽字符 U+200C，需要磁盘支持 8.3 短文件名。
 
 ## 许可证
 
