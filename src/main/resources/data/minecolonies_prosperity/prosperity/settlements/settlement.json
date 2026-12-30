@@ -1,0 +1,14 @@
+{
+  "facilities": [
+    {
+      "id": "minecolonies_prosperity:housing",
+      "category": "minecolonies_prosperity:residence",
+      "building": "minecolonies:residence"
+    },
+    {
+      "id": "minecolonies_prosperity:builder",
+      "category": "minecolonies_prosperity:workplace",
+      "building": "minecolonies:builder"
+    }
+  ]
+}

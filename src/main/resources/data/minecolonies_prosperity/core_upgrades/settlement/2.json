@@ -1,0 +1,8 @@
+{
+  "min_settlement_level": 0,
+  "work_ticks": 200,
+  "items": {
+    "minecraft:oak_planks": 16,
+    "minecraft:stone_bricks": 8
+  }
+}

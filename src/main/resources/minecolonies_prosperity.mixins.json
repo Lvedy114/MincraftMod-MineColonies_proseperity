@@ -1,0 +1,30 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.lvedy114.minecolonies.prosperity.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "BuildingMixin",
+    "SchematicMixin",
+    "ColonyMixin",
+    "LivingMixin",
+    "PlacementMixin",
+    "DirectPlaceMixin",
+    "RegistrationMixin",
+    "FoundingMixin",
+    "BuilderJobMixin",
+    "BuilderMaterialMixin",
+    "BuilderRequestMixin",
+    "WorkOrderAccess",
+    "PlacementCostMixin",
+    "CovenantMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "client": [
+    "BuildWindowMixin",
+    "BuildToolAccess",
+    "ColonyBorderMixin"
+  ]
+}

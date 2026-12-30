@@ -27,3 +27,10 @@ local.properties
 .env.*
 .DS_Store
 Thumbs.db
+.eclipse/
+.screenshots/
+
+# Local design notes and reference projects
+/示例/
+/需修改项目.txt
+/模拟殖民地_繁荣.md

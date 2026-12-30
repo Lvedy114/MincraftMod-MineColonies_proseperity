@@ -70,6 +70,11 @@ neoForge {
 
 // Pin the five mods explicitly. Upstream development dependencies include JEI and test tools.
 dependencies {
+    // IDEA 2024.1 drops the short-path NeoForge artifact from its imported module.
+    // Expose the same file using the project path only when importing the IDE model.
+    if (buildRoot != rootDir && Boolean.getBoolean('idea.sync.active')) {
+        compileOnly files("build/moddev/artifacts/neoforge-${neo_version}.jar")
+    }
     implementation("com.ldtteam:minecolonies:${minecolonies_version}") { transitive = false }
     implementation("com.ldtteam:structurize:${structurize_version}") { transitive = false }
     implementation("com.ldtteam:blockui:${blockui_version}") { transitive = false }
@@ -98,6 +103,7 @@ neoForge.ideSyncTask metadata
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+    options.compilerArgs.addAll(['-Xlint:deprecation', '-Xlint:unchecked'])
 }
 
 tasks.withType(AbstractArchiveTask).configureEach {

@@ -1,0 +1,11 @@
+<window size="300 220" pause="false" type="OVERSIZED_VANILLA" lightbox="true">
+    <text id="title" pos="0 5" size="300 18" textalign="MIDDLE" textscale="1.25" color="white" label="$(prosperity.pick_town)"/>
+    <text pos="0 25" size="300 15" textalign="MIDDLE" color="white" label="$(prosperity.preview_hint)"/>
+    <list id="towns" pos="36 47" size="228 140">
+        <box size="100% 34" linewidth="0">
+            <itemicon id="icon" pos="8 2" size="28 28"/>
+            <button id="choose" pos="44 6" size="164 20" source="structurize:textures/gui/buildtool/button_medium.png" textcolor="black"/>
+        </box>
+    </list>
+    <button id="cancel" pos="107 194" size="86 17" source="structurize:textures/gui/buildtool/button_medium.png" textcolor="black" label="$(structurize.gui.buildtool.cancel)"/>
+</window>

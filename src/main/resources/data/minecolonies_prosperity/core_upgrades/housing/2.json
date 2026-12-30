@@ -1,0 +1,10 @@
+{
+  "min_settlement_level": 1,
+  "work_ticks": 3000,
+  "management_range": [7, 8, 7],
+  "items": {
+    "minecraft:oak_log": 128,
+    "minecraft:cobblestone": 128,
+    "minecraft:iron_ingot": 16
+  }
+}
